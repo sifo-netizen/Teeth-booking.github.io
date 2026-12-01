@@ -44,3 +44,133 @@ input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;bac
 #toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;z-index:9}
 #toast.show{opacity:1;transform:translateX(-50%)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Mobile Responsive Fix  01 ===== */
+
+@media (max-width: 600px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  header {
+    padding: 10px 12px 0;
+  }
+
+  .top {
+    gap: 8px;
+  }
+
+  h1 {
+    font-size: 1.05rem;
+    min-width: 0;
+  }
+
+  #lang {
+    max-width: 105px;
+    font-size: 0.85rem;
+  }
+
+  nav {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    gap: 4px;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 10px 13px;
+    font-size: 0.9rem;
+  }
+
+  main {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .side {
+    position: static;
+  }
+
+  section {
+    min-width: 0;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+  }
+
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .hours {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .chip {
+    min-width: 0;
+    padding: 10px 8px;
+    font-size: 0.9rem;
+  }
+
+  .days {
+    gap: 7px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .acts {
+    flex-wrap: wrap;
+  }
+
+  input, select, textarea {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .btn {
+    min-height: 48px;
+  }
+
+  #toast {
+    width: calc(100% - 32px);
+    max-width: 400px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  main {
+    padding: 8px;
+  }
+
+  section {
+    padding: 11px;
+  }
+
+  .hours {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
