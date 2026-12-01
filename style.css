@@ -45,54 +45,106 @@ input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;bac
 #toast.show{opacity:1;transform:translateX(-50%)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* ===== Mobile Responsive Fix  01 ===== */
 
-@media (max-width: 600px) {
-  html, body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-  }
+/* =========================================================
+   MOBILE LAYOUT FIX
+   Keeps the existing visual theme and booking functionality.
+   ========================================================= */
 
+html,
+body {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+header {
+  width: 100%;
+  min-width: 0;
+  padding-inline: max(12px, env(safe-area-inset-left));
+}
+
+header > .top,
+header > nav {
+  width: 100%;
+  max-width: 960px;
+  min-width: 0;
+}
+
+.top {
+  flex-wrap: wrap;
+}
+
+nav {
+  min-width: 0;
+}
+
+nav button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+main,
+#app {
+  width: 100%;
+  min-width: 0;
+}
+
+#app > *,
+.grid > *,
+section,
+.two > * {
+  min-width: 0;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+@media (max-width: 700px) {
   header {
     padding: 10px 12px 0;
   }
 
   .top {
     gap: 8px;
+    margin-bottom: 6px;
   }
 
   h1 {
-    font-size: 1.05rem;
-    min-width: 0;
+    font-size: 1.08rem;
+    line-height: 1.35;
   }
 
   #lang {
-    max-width: 105px;
-    font-size: 0.85rem;
-  }
-
-  nav {
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    gap: 4px;
-  }
-
-  nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  nav button {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    padding: 10px 13px;
+    max-width: 120px;
+    min-height: 40px;
     font-size: 0.9rem;
   }
 
-  main {
+  nav {
+    display: flex;
     width: 100%;
+    gap: 4px;
+  }
+
+  nav button {
+    flex: 1 1 0;
+    min-height: 48px;
+    padding: 9px 5px;
+    font-size: clamp(0.78rem, 2.8vw, 0.95rem);
+    white-space: normal;
+    line-height: 1.35;
+  }
+
+  main {
     padding: 12px;
   }
 
@@ -107,31 +159,72 @@ input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;bac
   }
 
   section {
-    min-width: 0;
     padding: 14px;
     margin-bottom: 12px;
     border-radius: 12px;
   }
 
-  .two {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
+  h2 {
+    font-size: 1rem;
+    line-height: 1.5;
   }
 
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  /* Date choices: two comfortable columns instead of tiny buttons */
+  .days {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+    padding-bottom: 0;
+    scroll-snap-type: none;
+  }
+
+  .days .chip {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 9px 7px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+
+  /* Time choices: three columns on common phone widths */
   .hours {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
+    gap: 8px;
   }
 
   .chip {
     min-width: 0;
-    padding: 10px 8px;
+    min-height: 48px;
+    padding: 9px 7px;
     font-size: 0.9rem;
   }
 
-  .days {
-    gap: 7px;
-    -webkit-overflow-scrolling: touch;
+  label {
+    margin-top: 10px;
+    font-size: 0.88rem;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 12px;
+    font-size: 16px;
+  }
+
+  .btn {
+    min-height: 50px;
+    padding: 12px 14px;
   }
 
   .row {
@@ -144,29 +237,38 @@ input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;bac
     flex-wrap: wrap;
   }
 
-  input, select, textarea {
-    max-width: 100%;
-    font-size: 16px;
-  }
-
-  .btn {
-    min-height: 48px;
+  .sum {
+    overflow-wrap: anywhere;
   }
 
   #toast {
-    width: calc(100% - 32px);
-    max-width: 400px;
+    width: calc(100% - 28px);
+    max-width: 420px;
     text-align: center;
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
+  header {
+    padding-inline: 9px;
+  }
+
   main {
-    padding: 8px;
+    padding: 9px;
   }
 
   section {
     padding: 11px;
+  }
+
+  .days {
+    gap: 6px;
+  }
+
+  .days .chip,
+  .chip {
+    padding-inline: 5px;
+    font-size: 0.82rem;
   }
 
   .hours {
@@ -174,3 +276,9 @@ input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;bac
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .days,
+  nav {
+    -webkit-overflow-scrolling: touch;
+  }
+}
