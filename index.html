@@ -18,9 +18,21 @@
 </head>
 <body>
 <header>
-  <div class="top"><h1 id="brand"></h1><select id="lang" aria-label="Language"></select></div>
+  <div class="top">
+    <div class="brand">
+      <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true">
+        <path class="body" d="M32 7c-5 0-8 3-13 3-7 0-11 6-10 14 1 8 5 12 6 20 1 8 3 14 7 14 5 0 4-13 10-13s5 13 10 13c4 0 6-6 7-14 1-8 5-12 6-20 1-8-3-14-10-14-5 0-8-3-13-3z"/>
+        <circle class="eye l" cx="24" cy="27" r="3"/><circle class="eye r" cx="40" cy="27" r="3"/>
+        <circle class="cheek" cx="19" cy="34" r="3.2"/><circle class="cheek" cx="45" cy="34" r="3.2"/>
+        <path class="mouth" d="M25 36q7 8 14 0"/>
+      </svg>
+      <h1 id="brand"></h1>
+    </div>
+    <select id="lang" aria-label="Language"></select>
+  </div>
   <nav id="tabs" aria-label="Sections"></nav>
 </header>
+<p class="hero" id="hero" hidden></p>
 <main id="app" tabindex="-1" aria-live="polite"></main>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:24px;text-align:center">Please enable JavaScript to use the booking app.</p></noscript>
@@ -29,4 +41,3 @@
 <script src="app.js"></script>
 </body>
 </html>
-
