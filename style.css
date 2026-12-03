@@ -1,7 +1,7 @@
-
 :root{
-  --ink:#10272a; --mute:#5a727a; --teal:#0b5c5b; --teal-d:#084645; --teal-soft:#e0efec;
-  --amber:#e8923a; --bg:#f2f6f4; --card:#fff; --line:#dbe5e1; --off:#e9efed; --bad:#b42318;
+  --ink:#10272a; --mute:#5a727a; --teal:#0a7a78; --teal-d:#075b59; --teal-soft:#e0efec;
+  --amber:#ff9f45; --cta:#ff9f45; --cta-d:#f58a2a; --cta-ink:#3b1a00;
+  --bg:#f2f6f4; --card:#fff; --line:#dbe5e1; --off:#e9efed; --bad:#b42318;
   --r-s:8px; --r-m:12px; --r-l:18px;
   --shadow:0 1px 2px rgba(16,39,42,.06),0 6px 20px -8px rgba(16,39,42,.14);
   --font:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
@@ -9,7 +9,7 @@
 @media(prefers-color-scheme:dark){
   :root{
     --ink:#e8f1ef; --mute:#9db3b0; --teal:#3fb5ad; --teal-d:#2f9a93; --teal-soft:#16302f;
-    --amber:#f0a35e; --bg:#0c1617; --card:#132223; --line:#26393a; --off:#1a2c2d; --bad:#ff8a7a;
+    --bg:#0c1617; --card:#132223; --line:#26393a; --off:#1a2c2d; --bad:#ff8a7a;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -10px rgba(0,0,0,.6);
   }
 }
@@ -56,9 +56,26 @@ nav button{
 nav button:hover{color:var(--ink)}
 nav button.on{color:var(--teal);border-color:var(--amber);font-weight:700}
 
+/* ---------- Brand + mascot ---------- */
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mascot{width:44px;height:44px;flex:none;overflow:visible}
+.mascot .body{fill:#fff;stroke:var(--teal);stroke-width:3;stroke-linejoin:round}
+.mascot .eye{fill:#10272a;transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.mascot .mouth{fill:none;stroke:#10272a;stroke-width:3;stroke-linecap:round}
+.mascot .cheek{fill:#ff8fa3;opacity:.7}
+.mascot.wink .eye.r{animation:none;transform:scaleY(.12)}
+.mascot.cheer{animation:cheer .7s ease}
+.mascot.cheer .mouth{d:path("M22 36q10 14 20 0")}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes cheer{0%{transform:none}30%{transform:translateY(-14px) rotate(-10deg)}60%{transform:translateY(0) rotate(8deg)}100%{transform:none}}
+
+.hero{max-width:960px;margin:18px auto 0;padding:0 16px}
+.hero b{display:block;font-size:1.5rem;line-height:1.25;color:var(--teal)}
+.hero span{color:var(--mute)}
+
 /* ---------- Layout ---------- */
 main{max-width:960px;margin-inline:auto;padding:20px 16px 40px;width:100%;min-width:0}
-.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);counter-reset:step}
 .grid>*,section,.two>*{min-width:0}
 @media(min-width:860px){
   .grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
@@ -71,6 +88,13 @@ section{
   box-shadow:var(--shadow);
 }
 h2{font-size:1.02rem;font-weight:700;margin:0 0 14px;line-height:1.4}
+/* the booking flow is a real sequence: number the steps */
+.grid>div>section>h2::before{
+  counter-increment:step; content:counter(step);
+  display:inline-grid; place-items:center; width:26px; height:26px;
+  margin-inline-end:10px; border-radius:50%;
+  background:var(--amber); color:var(--cta-ink); font-size:.85rem; font-weight:800;
+}
 
 /* ---------- Choices (dates / hours) ---------- */
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -85,7 +109,7 @@ h2{font-size:1.02rem;font-weight:700;margin:0 0 14px;line-height:1.4}
   position:relative;
   min-height:48px; padding:10px 14px;
   background:var(--card); color:inherit;
-  border:1.5px solid var(--line); border-radius:var(--r-m);
+  border:1.5px solid var(--line); border-radius:14px;
   font:inherit; font-size:.95rem; line-height:1.3; text-align:center; cursor:pointer;
   transition:border-color .15s,background-color .15s,transform .1s;
 }
@@ -94,7 +118,9 @@ h2{font-size:1.02rem;font-weight:700;margin:0 0 14px;line-height:1.4}
 .chip[aria-pressed=true]{
   background:var(--teal); border-color:var(--teal); color:#fff; font-weight:700;
   box-shadow:0 4px 12px -4px color-mix(in srgb,var(--teal) 70%,transparent);
+  animation:pop .25s ease;
 }
+@keyframes pop{50%{transform:scale(1.06)}}
 @media(prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#06201f}}
 .chip[aria-pressed=true]::after{
   content:"✓"; position:absolute; inset-block-start:3px; inset-inline-end:6px;
@@ -135,6 +161,9 @@ input:user-invalid{border-color:var(--bad)}
 .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .btn.alt{background:transparent;color:var(--teal);border:1.5px solid var(--teal);box-shadow:none}
 .btn.alt:hover:not(:disabled){background:var(--teal-soft)}
+/* main action stands out */
+#go,#ics{background:var(--cta);color:var(--cta-ink);font-weight:800;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--cta) 90%,transparent)}
+#go:hover:not(:disabled),#ics:hover:not(:disabled){background:var(--cta-d)}
 
 /* ---------- Summary / list / states ---------- */
 .sum{
@@ -161,6 +190,9 @@ input:user-invalid{border-color:var(--bad)}
 
 .done{border:2px solid var(--teal);background:linear-gradient(var(--teal-soft),var(--card) 70%)}
 .done b{font-size:1.4rem;letter-spacing:.06em;color:var(--teal);overflow-wrap:anywhere}
+.done .fun{margin:0 0 4px;font-size:1.3rem;font-weight:800;color:var(--teal)}
+.confetti{position:fixed;top:-16px;width:9px;height:14px;border-radius:2px;z-index:20;pointer-events:none;animation:fall var(--d) cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
 
 /* ---------- Toast ---------- */
 #toast{
@@ -179,6 +211,8 @@ input:user-invalid{border-color:var(--bad)}
   main{padding:14px 12px 32px}
   section{padding:16px;border-radius:var(--r-m);margin-bottom:12px}
   .side{position:static}
+  .hero{padding:0 12px}
+  .hero b{font-size:1.25rem}
 
   .days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;padding-bottom:0;scroll-snap-type:none}
   .days .chip{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:.9rem}
