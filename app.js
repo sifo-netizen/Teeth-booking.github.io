@@ -14,6 +14,40 @@ const S = {
   lang: "en", langs: {}
 };
 
+// ---------- Fun: mascot, friendly headline, confetti ----------
+const FUN = {
+  ar: { h: "سنّك يناديك! 🦷", s: "احجز موعدك في 4 خطوات، ولا تقلق، سنكون لطفاء جدًا.", ok: "ابتسامتك محجوزة! 🎉" },
+  fr: { h: "Votre dent vous appelle ! 🦷", s: "Réservez en 4 étapes. Promis, on sera doux.", ok: "Votre sourire est réservé ! 🎉" },
+  en: { h: "Your tooth is calling! 🦷", s: "Book in 4 easy steps. We promise to be gentle.", ok: "Your smile is booked! 🎉" }
+};
+const fun = () => FUN[S.lang] || FUN.en;
+function react(cls, ms = 700) {
+  const m = $(".mascot"); if (!m) return;
+  m.classList.remove(cls); void m.getBoundingClientRect(); m.classList.add(cls);
+  setTimeout(() => m.classList.remove(cls), ms);
+}
+function syncHero() { // headline only on the booking screen (not on the success screen)
+  const hero = $("#hero"); if (!hero) return;
+  const show = S.tab === "book" && !S.done && !!S.cfg && !!document.querySelector("#tabs button");
+  hero.hidden = !show;
+  if (show) hero.innerHTML = `<b>${esc(fun().h)}</b><span>${esc(fun().s)}</span>`;
+}
+function party() {
+  const card = $(".done");
+  if (card && !card.querySelector(".fun")) card.insertAdjacentHTML("afterbegin", `<p class="fun">${esc(fun().ok)}</p>`);
+  react("cheer");
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const colors = ["#ff9f45", "#0a7a78", "#ff8fa3", "#ffd166", "#7ee0d3"];
+  for (let i = 0; i < 36; i++) {
+    const c = document.createElement("i");
+    c.className = "confetti";
+    c.style.cssText = `left:${Math.random() * 100}vw;background:${colors[i % colors.length]};--d:${1.6 + Math.random() * 1.4}s;--x:${Math.random() * 120 - 60}px;--r:${Math.random() * 720}deg`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3200);
+  }
+}
+document.addEventListener("click", e => { if (e.target.closest(".chip:not(:disabled)")) react("wink", 500); });
+
 // ---------- Supabase ----------
 const CONF = window.APP_CONFIG || {};
 const configured = !!(CONF.SUPABASE_URL && CONF.SUPABASE_ANON_KEY && !CONF.SUPABASE_URL.includes("YOUR-PROJECT") && !CONF.SUPABASE_ANON_KEY.includes("YOUR-ANON"));
@@ -73,6 +107,7 @@ function render() {
   $("#tabs").onclick = e => { const tab = e.target.dataset.t; if (tab) { S.tab = tab; S.done = null; refresh(); } };
   $("#app").onclick = null;
   ({ book: viewBook, mine: viewMine, admin: viewAdmin })[S.tab]();
+  syncHero();
 }
 
 const refresh = () => run(async () => {
@@ -89,6 +124,7 @@ function viewBook() {
       <button class="btn" id="ics">${t("add_cal")}</button><button class="btn alt" id="again">${t("book_another")}</button></section>`;
     $("#ics").onclick = () => ics(b);
     $("#again").onclick = () => { S.done = null; refresh(); };
+    party();
     return;
   }
   const now = new Date(), today = dkey(now);
@@ -239,6 +275,7 @@ async function init() {
       $("#brand").textContent = DEFAULT_CFG.name;
       $("#tabs").innerHTML = "";
       $("#app").innerHTML = `<section class="done"><p>${t("err_not_configured")}</p></section>`;
+      syncHero();
       return;
     }
     S.cfg = { ...DEFAULT_CFG, ...(await rpc("get_config")) };
